@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuyCats.Api", "BuyCats.Api\BuyCats.Api.csproj", "{8F99C81F-DF42-4EC6-C510-31330D87C4C6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuyCats.Data", "BuyCats.Data\BuyCats.Data.csproj", "{DED53EA2-E89B-6F40-CDB8-F945386D96E5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8F99C81F-DF42-4EC6-C510-31330D87C4C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8F99C81F-DF42-4EC6-C510-31330D87C4C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8F99C81F-DF42-4EC6-C510-31330D87C4C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8F99C81F-DF42-4EC6-C510-31330D87C4C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DED53EA2-E89B-6F40-CDB8-F945386D96E5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DED53EA2-E89B-6F40-CDB8-F945386D96E5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DED53EA2-E89B-6F40-CDB8-F945386D96E5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DED53EA2-E89B-6F40-CDB8-F945386D96E5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0C2D7F5C-AC46-4EFB-902F-EE76229158E5}
+	EndGlobalSection
+EndGlobal

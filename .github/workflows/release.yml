@@ -1,0 +1,84 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '8.0.x'
+
+    - name: Restore dependencies
+      run: dotnet restore
+
+    - name: Build
+      run: dotnet build --configuration Release --no-restore
+
+    - name: Test
+      run: dotnet test --configuration Release --no-build
+
+    - name: Publish API (Linux x64)
+      run: dotnet publish BuyCats.Api/BuyCats.Api.csproj --configuration Release --runtime linux-x64 --self-contained true --output ./publish/linux-x64
+
+    - name: Publish API (Windows x64)
+      run: dotnet publish BuyCats.Api/BuyCats.Api.csproj --configuration Release --runtime win-x64 --self-contained true --output ./publish/win-x64
+
+    - name: Publish API (macOS x64)
+      run: dotnet publish BuyCats.Api/BuyCats.Api.csproj --configuration Release --runtime osx-x64 --self-contained true --output ./publish/osx-x64
+
+    - name: Create release archives
+      run: |
+        cd ./publish
+        tar -czf buycats-api-linux-x64.tar.gz -C linux-x64 .
+        zip -r buycats-api-win-x64.zip win-x64/*
+        tar -czf buycats-api-osx-x64.tar.gz -C osx-x64 .
+
+    - name: Create Release
+      id: create_release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: ${{ github.ref }}
+        release_name: Release ${{ github.ref }}
+        draft: false
+        prerelease: false
+
+    - name: Upload Linux Release Asset
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ steps.create_release.outputs.upload_url }}
+        asset_path: ./publish/buycats-api-linux-x64.tar.gz
+        asset_name: buycats-api-linux-x64.tar.gz
+        asset_content_type: application/gzip
+
+    - name: Upload Windows Release Asset
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ steps.create_release.outputs.upload_url }}
+        asset_path: ./publish/buycats-api-win-x64.zip
+        asset_name: buycats-api-win-x64.zip
+        asset_content_type: application/zip
+
+    - name: Upload macOS Release Asset
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ steps.create_release.outputs.upload_url }}
+        asset_path: ./publish/buycats-api-osx-x64.tar.gz
+        asset_name: buycats-api-osx-x64.tar.gz
+        asset_content_type: application/gzip
