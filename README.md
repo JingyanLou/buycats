@@ -53,6 +53,54 @@ BuyCats/
 | PUT | `/api/cats/{id}` | Update cat |
 | DELETE | `/api/cats/{id}` | Delete cat |
 
+## Database Setup (Docker)
+
+This project uses SQL Server running in a Docker container for local development.
+
+### Prerequisites
+- Docker Desktop must be running
+- .NET 8 SDK
+
+### Quick Start
+
+1. **Start the database:**
+   ```bash
+   ./database.sh start
+   ```
+
+2. **Run database migrations (first time only):**
+   ```bash
+   dotnet ef database update --project BuyCats.Data --startup-project BuyCats.Api
+   ```
+
+3. **Run the API:**
+   ```bash
+   dotnet run --project BuyCats.Api
+   ```
+
+### Database Management Commands
+
+Use the `database.sh` script to manage your local database:
+
+- `./database.sh start` - Start the SQL Server container
+- `./database.sh stop` - Stop the SQL Server container  
+- `./database.sh restart` - Restart the SQL Server container
+- `./database.sh status` - Check container status
+- `./database.sh logs` - View container logs
+- `./database.sh connect` - Connect to SQL Server CLI
+
+### Database Connection Details
+
+- **Server:** localhost:1433
+- **Database:** BuyCatsDb
+- **Username:** sa
+- **Password:** YourStrong!Passw0rd
+
+### Development vs Production
+
+- **Development:** Uses Docker SQL Server (configured in `appsettings.Development.json`)
+- **Production:** Configure connection string in `appsettings.json` or environment variables
+
 ## Getting Started
 
 ### Prerequisites
