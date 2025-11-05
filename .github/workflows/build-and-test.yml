@@ -1,22 +1,40 @@
-name: Build and Test
+name: Build and Test (Development)
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [ develop, feature/* ]
+    paths:
+      - 'BuyCats.Api/**'
+      - 'BuyCats.Data/**'
+      - 'BuyCats.Tests/**'
+      - '*.sln'
+      - '*.csproj'
   pull_request:
-    branches: [ main ]
+    branches: [ develop ]
+
+env:
+  DOTNET_VERSION: '8.0.x'
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - name: Checkout code
+      uses: actions/checkout@v4
 
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '8.0.x'
+        dotnet-version: ${{ env.DOTNET_VERSION }}
+
+    - name: Cache .NET packages
+      uses: actions/cache@v3
+      with:
+        path: ~/.nuget/packages
+        key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
+        restore-keys: |
+          ${{ runner.os }}-nuget-
 
     - name: Restore dependencies
       run: dotnet restore
@@ -25,7 +43,7 @@ jobs:
       run: dotnet build --no-restore --configuration Release
 
     - name: Test
-      run: dotnet test --no-build --configuration Release --verbosity normal --collect:"XPlat Code Coverage"
+      run: dotnet test --no-build --configuration Release --verbosity normal --collect:"XPlat Code Coverage" --logger trx --results-directory ./TestResults
 
     - name: Upload coverage reports to Codecov
       uses: codecov/codecov-action@v3
@@ -33,11 +51,19 @@ jobs:
         files: '**/coverage.cobertura.xml'
         fail_ci_if_error: false
 
-    - name: Publish API
+    - name: Upload test results
+      uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: test-results-${{ github.run_number }}
+        path: ./TestResults
+
+    - name: Publish API (development build)
       run: dotnet publish BuyCats.Api/BuyCats.Api.csproj --configuration Release --output ./publish/api
 
     - name: Upload API artifacts
       uses: actions/upload-artifact@v4
       with:
-        name: buycats-api
+        name: buycats-api-dev-${{ github.run_number }}
         path: ./publish/api
+        retention-days: 7

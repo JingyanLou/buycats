@@ -1,5 +1,6 @@
 using BuyCats.Api.DTOs;
 using BuyCats.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BuyCats.Api.Controllers;
@@ -21,6 +22,7 @@ public class CatsController : ControllerBase
     /// Get all cats
     /// </summary>
     [HttpGet]
+    [AllowAnonymous]
     public async Task<ActionResult<IEnumerable<CatDto>>> GetAllCats()
     {
         try
@@ -39,6 +41,7 @@ public class CatsController : ControllerBase
     /// Get cat by ID
     /// </summary>
     [HttpGet("{id}")]
+    [AllowAnonymous]
     public async Task<ActionResult<CatDto>> GetCat(int id)
     {
         try
@@ -59,9 +62,10 @@ public class CatsController : ControllerBase
     }
 
     /// <summary>
-    /// Create a new cat
+    /// Create a new cat - Requires Authentication
     /// </summary>
     [HttpPost]
+    [Authorize]
     public async Task<ActionResult<CatDto>> CreateCat([FromBody] CreateCatDto createCatDto)
     {
         if (!ModelState.IsValid)
@@ -82,9 +86,10 @@ public class CatsController : ControllerBase
     }
 
     /// <summary>
-    /// Update an existing cat
+    /// Update an existing cat - Requires Authentication
     /// </summary>
     [HttpPut("{id}")]
+    [Authorize]
     public async Task<ActionResult<CatDto>> UpdateCat(int id, [FromBody] UpdateCatDto updateCatDto)
     {
         if (!ModelState.IsValid)
@@ -110,9 +115,10 @@ public class CatsController : ControllerBase
     }
 
     /// <summary>
-    /// Delete a cat
+    /// Delete a cat - Requires Authentication
     /// </summary>
     [HttpDelete("{id}")]
+    [Authorize]
     public async Task<IActionResult> DeleteCat(int id)
     {
         try
@@ -136,6 +142,7 @@ public class CatsController : ControllerBase
     /// Get only available cats
     /// </summary>
     [HttpGet("available")]
+    [AllowAnonymous]
     public async Task<ActionResult<IEnumerable<CatDto>>> GetAvailableCats()
     {
         try
@@ -154,6 +161,7 @@ public class CatsController : ControllerBase
     /// Get cats by breed
     /// </summary>
     [HttpGet("breed/{breed}")]
+    [AllowAnonymous]
     public async Task<ActionResult<IEnumerable<CatDto>>> GetCatsByBreed(string breed)
     {
         try
